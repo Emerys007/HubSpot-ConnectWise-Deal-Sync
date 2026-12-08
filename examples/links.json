@@ -1,0 +1,5 @@
+[
+  {"hubspot_id":"101","connectwise_id":501,"last_synced":{"name":"Acme support renewal","close_date":"2027-02-15","stage":"appointmentscheduled"}},
+  {"hubspot_id":"102","connectwise_id":502,"last_synced":{"name":"Northwind expansion","close_date":"2027-03-01","stage":"appointmentscheduled"}},
+  {"hubspot_id":"103","connectwise_id":503,"last_synced":{"name":"Harbor renewal","close_date":"2027-04-01","stage":"appointmentscheduled"}}
+]

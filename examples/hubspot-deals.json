@@ -1,0 +1,5 @@
+[
+  {"id":"101","properties":{"dealname":"Acme support renewal","closedate":"2027-02-15","dealstage":"appointmentscheduled","amount":"1000.00","hs_currency_code":"USD"}},
+  {"id":"102","properties":{"dealname":"Northwind expansion 2027","closedate":"2027-03-01","dealstage":"appointmentscheduled","amount":"500.00","hs_currency_code":"USD"}},
+  {"id":"103","properties":{"dealname":"Harbor renewal from HubSpot","closedate":"2027-04-01","dealstage":"appointmentscheduled","amount":"1200.00","hs_currency_code":"USD"}}
+]

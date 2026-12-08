@@ -1,0 +1,5 @@
+[
+  {"id":501,"name":"Acme managed support renewal","expectedCloseDate":"2027-02-15","status":{"id":1},"currency":"USD","quoteLines":[{"kind":"recurring","quantity":"1","unitPrice":"100.00","billingCycle":"monthly","termMonths":12},{"kind":"one_time","quantity":"1","unitPrice":"200.00"}]},
+  {"id":502,"name":"Northwind expansion","expectedCloseDate":"2027-03-01","status":{"id":1},"currency":"USD","quoteLines":[{"kind":"one_time","quantity":"1","unitPrice":"500.00"}]},
+  {"id":503,"name":"Harbor renewal from ConnectWise","expectedCloseDate":"2027-04-01","status":{"id":1},"currency":"USD","quoteLines":[{"kind":"recurring","quantity":"1","unitPrice":"100.00","billingCycle":"monthly","termMonths":12}]}
+]
