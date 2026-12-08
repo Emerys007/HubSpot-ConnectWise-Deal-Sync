@@ -34,7 +34,13 @@ class ApiTests(unittest.TestCase):
         client.patch_deal("7", {"amount": "500.00"})
         self.assertIn("/crm/v3/objects/deals/7", transport.calls[0][1])
         self.assertIn("dealstage", transport.calls[0][1])
+        self.assertNotIn("cw_mrr", transport.calls[0][1])
         self.assertEqual(transport.calls[1][3], {"properties": {"amount": "500.00"}})
+
+    def test_custom_revenue_properties_are_requested_only_when_enabled(self):
+        transport = FakeTransport([{"id": "7", "properties": {}}])
+        HubSpot("secret", transport).deal("7", include_custom_revenue=True)
+        self.assertIn("cw_mrr", transport.calls[0][1])
 
     def test_connectwise_opportunity_and_products(self):
         transport = FakeTransport([{"id": 42}, [{"quantity": 1}], {"id": 42}])

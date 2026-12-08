@@ -53,8 +53,11 @@ class HubSpot:
         self.transport = transport
         self.headers = {"Authorization": f"Bearer {token}", "Accept": "application/json"}
 
-    def deal(self, deal_id: str):
-        query = urlencode({"properties": "dealname,closedate,dealstage,amount,hs_currency_code,cw_mrr,cw_arr,cw_one_time_total"})
+    def deal(self, deal_id: str, include_custom_revenue: bool = False):
+        fields = "dealname,closedate,dealstage,amount,hs_currency_code"
+        if include_custom_revenue:
+            fields += ",cw_mrr,cw_arr,cw_one_time_total"
+        query = urlencode({"properties": fields})
         result = self.transport.request("GET", f"{self.BASE}/{quote(deal_id, safe='')}?{query}", self.headers)
         if not isinstance(result, dict) or str(result.get("id")) != str(deal_id):
             raise ApiError("HubSpot returned an invalid deal")

@@ -20,6 +20,7 @@ HS_FIELDS = {"name": "dealname", "close_date": "closedate", "stage": "dealstage"
              "amount": "amount", "cw_mrr": "cw_mrr", "cw_arr": "cw_arr",
              "cw_one_time_total": "cw_one_time_total"}
 CW_FIELDS = {"name": "name", "close_date": "expectedCloseDate", "stage": "status"}
+CUSTOM_REVENUE_FIELDS = {"cw_mrr", "cw_arr", "cw_one_time_total"}
 
 
 def read_json(path: str):
@@ -59,7 +60,8 @@ def make_plan(args, pair=None):
         mode = "fixture"
     else:
         hs, cw = pair or clients()
-        deals = [hs.deal(str(link["hubspot_id"])) for link in links]
+        deals = [hs.deal(str(link["hubspot_id"]), include_custom_revenue=link.get("sync_custom_revenue") is True)
+                 for link in links]
         opportunities = []
         for link in links:
             opportunity_id = link["connectwise_id"]
@@ -129,7 +131,8 @@ def apply_plan(args, pair=None):
     # Check every target before the first write. The two services cannot make a
     # cross-system transaction, so later failures are recorded in the audit.
     for (system, record_id), changes in grouped.items():
-        record = hs.deal(str(record_id)) if system == "hubspot" else cw.opportunity(int(record_id))
+        record = (hs.deal(str(record_id), include_custom_revenue=bool(CUSTOM_REVENUE_FIELDS & changes.keys()))
+                  if system == "hubspot" else cw.opportunity(int(record_id)))
         for field, op in changes.items():
             if current_value(system, field, record, stages) != op["before"]:
                 raise ValueError(f"{system} record {record_id} changed since planning: {field}")

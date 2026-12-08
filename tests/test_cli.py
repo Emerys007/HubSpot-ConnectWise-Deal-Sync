@@ -14,7 +14,7 @@ class FakeHubSpot:
         self.record = record
         self.writes = []
 
-    def deal(self, deal_id):
+    def deal(self, deal_id, include_custom_revenue=False):
         return self.record
 
     def patch_deal(self, deal_id, values):
